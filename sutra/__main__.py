@@ -1,4 +1,4 @@
-"""Command-line interface for nexus-sutra."""
+"""Command-line interface for sutra."""
 
 from __future__ import annotations
 
@@ -149,7 +149,7 @@ def _indent(text: str, prefix: str = "  ") -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="nexus-sutra",
+        prog="sutra",
         description="Audit, verify, and secret-test JSON Web Tokens.",
         epilog="Use only on tokens you own or are authorized to assess.",
     )

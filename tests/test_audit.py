@@ -1,6 +1,6 @@
 import unittest
 
-from nexus_sutra.audit import audit
+from sutra.audit import audit
 
 NOW = 1_700_000_000
 
@@ -46,7 +46,7 @@ class TestAudit(unittest.TestCase):
     def test_sorted_worst_first(self):
         findings = audit({"alg": "none", "kid": "../x"}, {}, now=NOW)
         levels = [f.level for f in findings]
-        from nexus_sutra.audit import LEVELS
+        from sutra.audit import LEVELS
         idx = [LEVELS.index(lv) for lv in levels]
         self.assertEqual(idx, sorted(idx))
 

@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from nexus_sutra.jwt import (
+from sutra.jwt import (
     JWTError,
     b64url_decode,
     b64url_encode,

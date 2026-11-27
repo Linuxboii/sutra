@@ -1,12 +1,12 @@
-# nexus-sutra
+# sutra
 
 Decode, audit, and secret-test JSON Web Tokens from the command line.
 
 ## The name
 
-*nexus* is Latin for "a binding together" or "link". *sūtra* (सूत्र) is Sanskrit
-for "thread" or "that which stitches together". A JWT is exactly a thread that
-binds a claim to a signature; nexus-sutra inspects the knot.
+*sūtra* (सूत्र) is Sanskrit for "thread" or "that which stitches together".
+A JWT is exactly a thread that binds a claim to a signature; sutra inspects
+the knot.
 
 ## Features
 
@@ -29,15 +29,15 @@ binds a claim to a signature; nexus-sutra inspects the knot.
 Requires Python 3.10+.
 
 ```sh
-git clone https://github.com/Linuxboii/nexus-sutra
-cd nexus-sutra
-pip install .            # installs the `nexus-sutra` command
+git clone https://github.com/Linuxboii/sutra
+cd sutra
+pip install .            # installs the `sutra` command
 ```
 
 Or run from source without installing:
 
 ```sh
-python -m nexus_sutra --help
+python -m sutra --help
 ```
 
 ## Usage
@@ -45,7 +45,7 @@ python -m nexus_sutra --help
 ### Audit a token
 
 ```
-$ nexus-sutra audit eyJhbGciOiAiSFMyNTYi...
+$ sutra audit eyJhbGciOiAiSFMyNTYi...
 
 Header:
   {
@@ -73,21 +73,21 @@ Exit code is `3` when a critical/high finding is present, else `0`.
 ### Verify an HMAC signature
 
 ```
-$ nexus-sutra verify "$TOKEN" --secret secret
+$ sutra verify "$TOKEN" --secret secret
 signature VALID
 ```
 
 ### Recover a weak secret from a wordlist (your own tokens)
 
 ```
-$ nexus-sutra crack "$TOKEN" --wordlist rockyou.txt
+$ sutra crack "$TOKEN" --wordlist rockyou.txt
 secret found: 'secret'
 ```
 
 Tokens can also be piped in:
 
 ```
-$ echo "$TOKEN" | nexus-sutra audit -
+$ echo "$TOKEN" | sutra audit -
 ```
 
 ## How detection works
