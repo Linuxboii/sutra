@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-sutra"
+version = "1.0.0"
+description = "JWT auditor: decode, flag weaknesses, verify and secret-test HMAC tokens"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sushanth Kasturi" }]
+keywords = ["jwt", "security", "audit", "hmac", "jws"]
+
+[project.scripts]
+nexus-sutra = "nexus_sutra.__main__:main"
+
+[tool.setuptools]
+packages = ["nexus_sutra"]
